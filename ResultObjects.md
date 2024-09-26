@@ -71,10 +71,17 @@ try {
 catch (Exception e)
 {
   return Result
-    .Failure<ReturnValue>(new Fault("error", e.Message))
+    .Failure(new Fault("error", e.Message))
     .WithException(new Exception("Error"));
 }
 ```
 
 ## WithHttpStatusCode
-Allows assigning a Http status code to the result. 
+Allows assigning a Http status code to the result. This is extremely useful when using the [ASP.NET Core extension](https://github.com/cloudfy/Arcturus/wiki/ResultObjects-(AspNetCore-extension)) to provide response results.
+
+```csharp
+return Result
+  .Failure(Fault.From("error", e.Message))
+  .WithHttpStatusCode(System.Net.HttpStatusCode.BadRequest)
+  .WithException(new Exception("Error"));
+```
