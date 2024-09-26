@@ -1,7 +1,7 @@
 # About
 This extension simplifies handling return of result objects, by encapsulating result as standard response models for both ASP.NET Core MVC (IActionResult) or minimal API (IResult) architectures.
 
-See ResultObject for initial introduction.
+See [ResultObject](https://github.com/cloudfy/Arcturus/wiki/ResultObjects) for initial introduction.
 
 # Installation
 ```bash
