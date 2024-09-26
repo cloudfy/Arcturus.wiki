@@ -3,7 +3,7 @@ This extension simplifies handling return of result objects, by encapsulating re
 
 See [ResultObject](https://github.com/cloudfy/Arcturus/wiki/ResultObjects) for initial introduction.
 
-https://img.shields.io/nuget/v/Arcturus.Extensions.ResultObjects.AspNetCore
+[![NuGet version (Arcturus.Extensions.ResultObjects.AspNetCore)](https://img.shields.io/nuget/v/Arcturus.Extensions.ResultObjects.AspNetCore.svg?style=flat-square)](Arcturus.Extensions.ResultObjects.AspNetCore/)
 
 # Installation
 ```bash
