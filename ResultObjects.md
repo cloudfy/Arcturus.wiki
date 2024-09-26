@@ -22,6 +22,7 @@ To use the library, simply define a result using the API:
 var successResult = Result.Success();
 ```
 
+### Success
 Use the generic API to provide a value of the result. The value is available from the `Result.Value` property.
 
 ```csharp
@@ -30,6 +31,7 @@ Use the generic API to provide a value of the result. The value is available fro
 var successResult = Result.Success(new ReturnValue() { ... });
 ```
 
+### Failure 
 When things go bad, you can use the failure API to provide a failed response. Fail responses do not handle values, as there is not reason to pass along the value of a failed operation.
 
 ```csharp
