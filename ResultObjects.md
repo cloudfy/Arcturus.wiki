@@ -3,6 +3,8 @@ ResultObjects provide a simple and easy to use object `Result` to handle state o
 
 ResultObjects belong in the *application-layer* of the architecture. We do not recommend adding this to neither domains, nor primitives.
 
+https://img.shields.io/nuget/v/Arcturus.ResultObjects
+
 # Installation
 ```bash
 dotnet add package Arcturus.ResultObjects 
