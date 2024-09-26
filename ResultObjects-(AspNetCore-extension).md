@@ -1,0 +1,9 @@
+# About
+This extension simplifies handling return of result objects, by encapsulating result as standard response models for both ASP.NET Core MVC (IActionResult) or minimal API (IResult) architectures.
+
+See ResultObject for initial introduction.
+
+# Installation
+```bash
+dotnet add package Arcturus.Extensions.ResultObjects.AspNetCore 
+```
