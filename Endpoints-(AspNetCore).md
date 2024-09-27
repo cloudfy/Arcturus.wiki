@@ -1,5 +1,5 @@
 # About
-Arcturus.AspNetCore.Endpoints enables a builder pattern for API endpoints, rather than conventional ASP.Net Core MVC.
+Arcturus.AspNetCore.Endpoints enables a builder pattern for API endpoints, rather than conventional ASP.Net Core MVC. By leveraging the `EndpointsBuilder`, you construct the API endpoint using a builder pattern, with finally implements the abstract class for implementation.
 
 Example:
 ```csharp
@@ -50,4 +50,20 @@ var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllers(con => con.UseEndpointsConventions());
+```
+
+# FAQ
+
+## Use multiple binding parameters 
+If you wish to use parameters from-query, from-header, from-body, please decorate the *request* class with the required bindings.
+
+```csharp
+// use binding on the request class
+public class GetWeatherRequest
+{
+  [FromHeader]
+  public required string MyHeader { get; init; }
+  [FromQuery]
+  public string? MyQuery { get; init; }
+}
 ```
