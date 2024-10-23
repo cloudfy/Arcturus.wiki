@@ -56,6 +56,18 @@ var failedResult = Result.Failure<ReturnValue>(Fault.From("ReturnValue is missin
 | Code | string | Optional. A system specific code of the fault. |
 | Message | string | Required. A human friendly message of the fault. |
 
+### Specialized faults
+Specialized faults provide response, by setting an http status code of the resulting Result object. This enables a minimal design when returning fault using the implicit operator.
+
+| fault | corresponding status code |
+| AmbiguousFault | Ambiguous |
+| BadRequestFault | BadRequest |
+| ConflictFault | Conflict |
+| ConstraintFault | UnprocessableContent |
+| ForbiddenFault | Forbidden | 
+| PaymentFault | Payment |
+| UnauthorizedFault | Unauthorized |
+
 # Extensions
 Result objects have two extensions allowing to provide further state.
 
