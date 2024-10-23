@@ -60,6 +60,7 @@ var failedResult = Result.Failure<ReturnValue>(Fault.From("ReturnValue is missin
 Specialized faults provide response, by setting an http status code of the resulting Result object. This enables a minimal design when returning fault using the implicit operator.
 
 | fault | corresponding status code |
+|-|-|
 | AmbiguousFault | Ambiguous |
 | BadRequestFault | BadRequest |
 | ConflictFault | Conflict |
