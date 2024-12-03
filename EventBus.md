@@ -1,11 +1,16 @@
 # About
 Arcturus EventBus is a standardized eventbus implementation, used for common distributed systems.
 
-# Installation
 # FAQ
+
 # Implementations
 
 ## RabbitMQ
+Implements `Arcturus.EventBus` using RabbitMQ as queue and intermediate.
+
+```bash
+dotnet add package Arcturus.EventBus.RabbitMQ
+```
 
 ```csharp
 using Arcturus.EventBus.RabbitMQ;
