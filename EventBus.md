@@ -3,6 +3,51 @@ Arcturus EventBus is a standardized eventbus implementation, used for common dis
 
 # FAQ
 
+# Usage
+
+## Basics
+Arcturus provide different clients used to either _produce_ or _consume_ events. 
+
+**Producing**
+When producing events, use the event publisher from the `IEventBusFactory`, example:
+
+```csharp
+var publisher = eventBusFactory.CreatePublisher("task_queue");
+
+var eventMessage = new MessageEvent { Message = "Hello World" };
+await publisher.Publish(eventMessage, cancellationToken);
+```
+
+**Consuming**
+You can consume events using either a `IProcessor` or a `ISubscriber`.
+
+## Events
+Events are strongly typed classes implementing the  `IEventMessage` interface. Example:
+
+```csharp
+public sealed class MessageEvent : IEventMessage
+{
+    public required string Message { get; set; }
+}
+```
+
+When using the event processor (implementations of `IProcessor`), events can be auto-wired using the `IEventMessageHandler` interface. Example:
+
+```csharp
+public sealed class MessageEventEventHandler(
+    ILogger<MessageEventEventHandler> logger)
+    : IEventMessageHandler<MessageEvent>
+{
+    private readonly ILogger<MessageEventEventHandler> _logger = logger;
+    public Task Handle(MessageEvent@event, CancellationToken cancellationToken = default)
+    {
+        // ... code
+        return Task.CompletedTask;
+    }
+}
+```
+
+Arcturus EventBus use a 
 # Implementations
 
 ## RabbitMQ
