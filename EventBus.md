@@ -47,7 +47,9 @@ public sealed class MessageEventEventHandler(
 }
 ```
 
-Arcturus EventBus use a 
+## Middleware
+Arcturus support implementation of middleware as a pipeline.
+
 # Implementations
 
 ## RabbitMQ
