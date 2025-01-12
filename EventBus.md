@@ -61,7 +61,6 @@ dotnet add package Arcturus.EventBus.RabbitMQ
 
 ```csharp
 using Arcturus.EventBus.RabbitMQ;
-
 ...
 // console sample
 var builder = Host.CreateApplicationBuilder();
@@ -70,6 +69,28 @@ builder.Services.AddRabbitMQEventBus(o => {
     o.ClientName = Guid.NewGuid().ToString()[..10];
     o.HostName = "localhost";
 }); 
+var host = builder.Build();
+
+...
+```
+
+## Azure Storage Queue
+Implements `Arcturus.EventBus` using Azure Storage as queue and intermediate.
+
+```bash
+dotnet add package Arcturus.EventBus.AzureStorageQueue
+```
+
+```csharp
+using Arcturus.EventBus.AzureStorageQueue;
+...
+// console sample
+var builder = Host.CreateApplicationBuilder();
+builder.Services.AddAzureStorageQueueEventBus(o => {
+    o.ApplicationId = "sampleApplication";
+    o.ConnectionString = @"DefaultEndpointsProtocol=https;...EndpointSuffix=core.windows.net";
+    o.MessageProcessing.MessageIntervalMilliseconds = 1500;
+});
 var host = builder.Build();
 
 ...
