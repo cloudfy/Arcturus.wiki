@@ -3,6 +3,7 @@ Arcturus Patchable is a lightweight partial update model. `Patchable` holds a re
 
 Call `.UsePatchRequestValidation()` to validate the body against the target type. A `HTTP 400 (bad request)` is returned if properties are found which does not match, or null-values are provided for properties that does not support *null*.
 
+## Lightweight
 `Arcturus.Patchable` is a low layer artifact which allow _Entity Framework Core entities_, domain objects and primitives to include the patch option.
 
 # FAQ
@@ -39,6 +40,17 @@ public class BusinessLogic
     }
 }
 ```
+
+Send a patch request
+```HTTP
+HTTP PATCH /sample
+
+{
+"name" : "Some name"
+, ...
+}
+```
+
 ## Dependency injection
 You can easily inject the patch handler as a singleton service.
 
