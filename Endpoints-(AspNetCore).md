@@ -50,6 +50,11 @@ var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllers(con => con.UseEndpointsConventions());
+
+var app = builder.Build();
+
+// Ensure the mapping exists
+app.MapControllers();
 ```
 
 # FAQ
