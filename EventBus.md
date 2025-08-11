@@ -8,7 +8,7 @@ Arcturus EventBus is a standardized eventbus implementation, used for common dis
 ## Basics
 Arcturus provide different clients used to either _produce_ or _consume_ events. 
 
-**Producing**
+### Producing
 When producing events, use the event publisher from the `IEventBusFactory`, example:
 
 ```csharp
@@ -18,8 +18,18 @@ var eventMessage = new MessageEvent { Message = "Hello World" };
 await publisher.Publish(eventMessage, cancellationToken);
 ```
 
-**Consuming**
+### Consuming
 You can consume events using either a `IProcessor` or a `ISubscriber`.
+
+```csharp
+var processor = eventBusFactory.CreateProcessor();
+processor.OnProcessAsync += async (eventMessage, cancellationToken) =>
+{
+    // handle eventMessage
+    await Task.CompletedTask; // Simulate async processing
+};
+Task.Run(() => processor.WaitForEvents());
+```
 
 ## Events
 Events are strongly typed classes implementing the  `IEventMessage` interface. Example:
