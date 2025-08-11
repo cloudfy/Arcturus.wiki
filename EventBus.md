@@ -73,6 +73,25 @@ var host = builder.Build();
 
 ...
 ```
+## SQLite
+Implements `Arcturus.EventBus` using SQLite as queue and intermediate.
+
+```bash
+dotnet add package Arcturus.EventBus.SQLite
+```
+
+```csharp
+using Arcturus.EventBus.SQLite;
+...
+// console sample
+var builder = Host.CreateApplicationBuilder();
+builder.Services.AddSqliteEventBus(o => {
+    o.ConnectionString = "Data Source=:memory:;";
+});
+var host = builder.Build();
+
+...
+```
 
 ## Azure Storage Queue
 Implements `Arcturus.EventBus` using Azure Storage as queue and intermediate.
