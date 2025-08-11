@@ -3,6 +3,16 @@ Arcturus.Repository is a .NET library that provides a set of abstractions for im
 
 # FAQ
 # Usage
+## Installation
+```bash
+dotnet add package Arcturus.Repository.Abstracts
+```
+
+Or, using the Package Manager Console:
+
+```powershell
+Install-Package Arcturus.Data.Repository.Abstracts
+```
 
 ## Defining your model entities
 Arcturus.Repository.Abstracts holds the required interfaces to define a model entity. A model entity is assigned a type of key which you can control to be a integer, guid or similar.
@@ -27,23 +37,25 @@ public class CustomerEntity : IEntity<Guid>
 }
 ```
 
-Once defined, the entity can be used through the implementation packaged.
+Once defined, the entity can be used through the implementation packaged (see implementations). Once an implementation package is selected, model entities can be used via the repository patterns as follows:
 
-# Dependency injection
-```bash
-dotnet add package Arcturus.Repository.Abstracts
+```csharp
+// EF SQL Server repository example
+IRepository<CustomerEntity, Guid> repository = new Repository<CustomerEntity, Guid>(_entityFrameworkContext);
+var customer = await repository.FindOne<CustomerEntity>(_ => _.Id = ..., false, cancellationToken);
 ```
 
-Or, using the Package Manager Console:
+It is recommended to implement a repository factory pattern, however Arcturus does not provide this for you.
 
-```powershell
-Install-Package Arcturus.Data.Repository.Abstracts
-```
+## Specification pattern
+Arcturus.Repository.Specification include a specification pattern implementation which allows complex query patterns.
 
 # Implementations
 
-## Arcturus.Repository.EntityFrameworkCore.SqlServer
+## EntityFrameworkCore (SqlServer)
+Arcturus.Repository.EntityFrameworkCore.SqlServer implements Entity Framework Core using SQL Server as repository.
 
 # Extensions 
 
-## Arcturus.Extensions.Repository.Pagination
+## Pagination
+Arcturus.Extensions.Repository.Pagination provide cursor based query for pagination.
