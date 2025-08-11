@@ -102,6 +102,12 @@ var host = builder.Build();
 
 ...
 ```
+## Azure ServiceBus
+Implements `Arcturus.EventBus` using Azure ServiceBus as queue and intermediate.
+
+```bash
+dotnet add package Arcturus.EventBus.AzureServiceBus
+```
 
 ## Azure Storage Queue
 Implements `Arcturus.EventBus` using Azure Storage as queue and intermediate.
