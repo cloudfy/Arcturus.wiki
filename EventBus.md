@@ -57,8 +57,30 @@ public sealed class MessageEventEventHandler(
 }
 ```
 
-## Middleware
-Arcturus support implementation of middleware as a pipeline.
+## Middleware & pipeline
+Middleware is software that's assembled into an app pipeline to handle requests and responses. Each component:
+
+* Chooses whether to pass the request to the next component in the pipeline.
+* Can perform work before and after the next component in the pipeline.
+
+Request delegates are used to build the request pipeline. The request delegates handle each eventbus request.
+
+Arcturus support implementation of middleware as a pipeline when implementing the `IEventMessageHandler` approach. 
+> Using `IProcessor.OnProcessAsync` does not call the middleware framework.
+
+Middleware follow this syntax:
+
+```csharp
+public class SampleMiddlware
+{
+    public async Task InvoiceAsync(EventContext context)
+    {
+
+    }
+}
+```
+
+You can inject services injected as singleton in the constructor of the middleware, whilst scoped and transient services must be injected within the `InvokeAsync` method.
 
 # Implementations
 
