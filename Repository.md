@@ -58,7 +58,7 @@ Arcturus.Repository.EntityFrameworkCore.SqlServer implements Entity Framework Co
 # Extensions 
 
 ## Pagination
-Arcturus.Extensions.Repository.Pagination provide cursor based query for pagination.
+Arcturus.Extensions.Repository.Pagination provide cursor based query for pagination. It is meant to be implemented in the application layer, and is extending the `IRepository` interface with methods to extract and pull data in a paged result.
 
 1) Mark your method to return a `PagingResultsList<>` as follows:
 
@@ -83,4 +83,6 @@ var priceListEntryPagedResult = await priceEntryRepository.KeySetResult<PriceEnt
     orderBy: request.Query.OrderBy?.FirstOrDefault(),
     after: request.Query.After,
     cancellationToken: cancellationToken); 
+
+return priceListEntryPagedResult;
 ```
