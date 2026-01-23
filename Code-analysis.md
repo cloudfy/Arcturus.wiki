@@ -1,0 +1,1 @@
+Arcturus comes with specific C# code analysers to help validate code. The **Arcturus.CodeAnalysis.CSharp** package include code analysis for `HttpClient` misuse.
