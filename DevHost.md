@@ -43,3 +43,23 @@ await builder.Build().RunAsync();
 ```
 
 That's it. Set the `MyProject.DevHost` as startup, and see that both executables and projects are started and normal breakpoints and debugging is persisted.
+
+# Fluent API
+The DevHost SDK support a fluent API when configuring the OrchestratorHost.
+
+## Executables
+Projects can be executed using the `.AddExecutable(..)` method.
+
+```csharp
+// example
+.AddExecutable("caddy", "run", @"c:\\tools\caddy") // run caddy reverse proxy
+```
+
+## Chain projects
+Project references are automatically injected as metadata into the OrchestratorHost and can be used using the `.AddProject<T>()` method.
+
+```csharp
+.AddProject<Projects.MyWeb_App>(c => c
+        .WithUrls(["https://localhost:7202"])
+        .WithEnvironmentVariable("ASPNETCORE_ENVIRONMENT", "Development"))
+```
