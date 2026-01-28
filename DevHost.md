@@ -14,8 +14,9 @@ Add related C# project references (hosts, API, webapps etc.) to the project. Eac
 When using a standard `Console`, edit the `.csproj` file and replace the following section. Using the `Arcturus DevHost Orchestrator` template, will automatically configure this step:
 
 ```xml
+// replace ..
 <Project Sdk="Microsoft.NET.Sdk.Web">
-// replace with 
+// .. with ..
 <Project Sdk="Arcturus.DevHost.Sdk/2026.1.10.30">
 ```
 
