@@ -1,3 +1,5 @@
+[![NuGet version](https://badge.fury.io/nu/Arcturus.DevHost.Sdk.svg?icon=si%3Anuget)](https://badge.fury.io/nu/Arcturus.DevHost.Sdk)
+
 Arcturus DevHost Sdk enables local developers to orchestrate dependencies and setup debug-pipelines to inter-connected projects. 
 
 The SDK enabled integration of a OrchestratorHostBuilder, allowing running dependencies (example program) and connect projects across the pipeline without using `docker` or `podman`.
